@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-brand="logres">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logres — The Platform Foundation for Multi-Tenant Business Applications</title>
+  <meta name="description" content="Logres is the open-source, self-hosted platform substrate for multi-tenant business services: domain-aware OAuth2/OIDC identity, reliable event routing and signed webhooks, dispatch pools, durable workflows, process managers, serverless functions, data ingestion, live SSE push, and companion frameworks Tarva and Seroni — all on PostgreSQL." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon-logres.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('logres-theme'); } catch (e) {}
+      var dark = stored === 'dark' || (!stored && matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.dataset.theme = 'dark';
+    })();
+  </script>
+  <link rel="stylesheet" href="/tokens/design-tokens.css" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand-lockup" href="/">
+        <img src="/assets/svg/logres-mark.svg" alt="Logres" width="26" height="26" />
+        <span class="brand-name">LOGRES</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#capabilities">Capabilities</a>
+          <a href="#workflows">Workflows &amp; Processes</a>
+          <a href="#family">Tarva &amp; Seroni</a>
+          <a href="https://docs.logres.io">Docs</a>
+          <a href="https://github.com/logres-io">GitHub</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" onclick="toggleTheme()">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Open source · Apache 2.0 · Self-hosted on PostgreSQL</div>
+          <h1>The Platform Foundation for Multi-Tenant Business Applications.</h1>
+          <p class="lead">Reliable event routing and signed webhooks, domain-aware OAuth2/OIDC identity, dispatch scheduling, durable workflows, process managers, serverless functions, data ingestion, real-time push, and operator tooling — in one Go binary.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://docs.logres.io/start/install-fcdev/">Run Locally in 2 Minutes</a>
+            <a class="btn btn-secondary" href="https://docs.logres.io/">Read the Docs →</a>
+          </div>
+        </div>
+        <div class="code-card">
+          <div class="code-tabs">
+            <button class="code-tab active" type="button">logres cli</button>
+          </div>
+          <pre class="code-body"><span class="c-dim"># Install the local Logres CLI</span>
+<span class="c-acc">$</span> curl -fsSL https://logres.io/install.sh | sh
+
+<span class="c-dim"># Start API, OIDC, console, router, scheduler,</span>
+<span class="c-dim"># push, MCP &amp; embedded PostgreSQL 18 on :8080</span>
+<span class="c-acc">$</span> logres start
+
+<span class="c-dim"># Bootstrap a service on Tarva</span>
+<span class="c-acc">$</span> logres init --framework --code orders</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <h2 class="section-title">One Binary. One Tenant Model. One Audit Trail.</h2>
+        <p class="section-sub">The enduring substrate for operational and multi-tenant services — paired with companion frameworks or consumed over HTTP and SDKs in Go, Java, TypeScript, PHP, Rust, and Python.</p>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-kicker">Event Routing</div>
+            <h3>Outbox &amp; Signed Webhooks</h3>
+            <p>Per-group FIFO ordering, per-pool concurrency and rate limits, at-least-once delivery, stable job IDs, and raw-byte HMAC-SHA256 signatures.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Identity</div>
+            <h3>Domain-Aware OIDC &amp; Roles</h3>
+            <p>Natively models clients, partners, anchor operators, apps, roles, and permissions — with Entra/Google SSO, passkeys, 2FA, portals, and field-worker DPoP.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Orchestration</div>
+            <h3>Workflows &amp; Process Managers</h3>
+            <p>Explicit finite state machines with durable timers, human waits, scenario overrides, and live Mermaid state diagrams surfaced in the console.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Operations</div>
+            <h3>Operator Console, Audit &amp; MCP</h3>
+            <p>Searchable events and dispatch jobs, one-click bulk requeue, full administrative audit logs, Prometheus metrics, and a read-only MCP server.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Compute</div>
+            <h3>Serverless Functions &amp; Cron</h3>
+            <p>Versioned TypeScript, Go, Rust, and JVM functions with declared subscriptions, six-field HA cron schedules, and host-minted tokens.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Data</div>
+            <h3>Ingestion &amp; Verified Files</h3>
+            <p>Apache Camel ingestion pipelines, Kamelet sources, PGP file verification, per-client settings, and encrypted secrets with audited reveal.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Real-Time</div>
+            <h3>SSE Push &amp; Mobile OTA</h3>
+            <p>Tenant-scoped server-sent event streams for web and handhelds, plus signed Expo OTA updates and Android binary distribution.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Governance</div>
+            <h3>Feature Flags &amp; Config</h3>
+            <p>Typed <code>BOOL</code> and closed <code>ENUM</code> flags with deterministic rollouts, per-client overrides, two-tier governance, and instant kill switches.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="workflows">
+      <div class="container">
+        <div class="grid-2" style="align-items:center; gap:36px;">
+          <div>
+            <div class="card-kicker">Observability Built In</div>
+            <h2 class="section-title">Durable Workflows &amp; Process Managers You Can Actually See.</h2>
+            <p class="section-sub" style="margin-bottom:18px;">Instead of opaque replay logs, every workflow and process manager is an explicit, validated finite state machine. Diagrams are generated deterministically from code and highlighted live with every transition, wait token, retry, and operator signal.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://docs.logres.io/framework/core/workflows/">Durable Workflows</a>
+              <a class="btn btn-secondary" href="https://docs.logres.io/framework/core/process-managers/">Process Managers</a>
+            </div>
+          </div>
+          <div class="screenshot-frame">
+            <img src="/workflows-ui.png" alt="Durable workflow timeline and live Mermaid state diagram in the console" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="family">
+      <div class="container">
+        <h2 class="section-title">The Logres Family</h2>
+        <p class="section-sub">Use Logres from any language via HTTP and SDKs, or build business services on our companion frameworks — both work standalone on PostgreSQL and plug cleanly into Logres whenever you grow.</p>
+        <div class="grid-2">
+          <a class="card" href="https://tarva.logres.io">
+            <div class="brand-lockup" style="margin-bottom:14px;">
+              <img src="/assets/svg/tarva-mark.svg" alt="Tarva" width="24" height="24" />
+              <span class="card-kicker" style="margin:0; color:#B45309;">tarva.logres.io · Go · Java 25 · Rust</span>
+            </div>
+            <h3>Tarva — Thin &amp; Explicit Frameworks</h3>
+            <p>Zero-magic, stdlib-first peer frameworks with transactional outbox use cases, checked SQL, durable workflows, built-in standalone PostgreSQL outbox worker, and shared UI kits.</p>
+          </a>
+          <a class="card" href="https://seroni.logres.io">
+            <div class="brand-lockup" style="margin-bottom:14px;">
+              <img src="/assets/svg/seroni-mark.svg" alt="Seroni" width="24" height="24" />
+              <span class="card-kicker" style="margin:0; color:#9F1239;">seroni.logres.io · Java 25 · TypeScript</span>
+            </div>
+            <h3>Seroni — Batteries-Included Full-Stack</h3>
+            <p>Opinionated, Laravel-inspired full-stack framework bringing cohesive routing, ORM/data access, queues, auth, and rapid scaffolding to strongly typed JVM and TypeScript teams.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 Logres · Apache 2.0 · Maintained by Andrew Graaff (Belac)</div>
+      <div class="footer-links">
+        <a href="https://tarva.logres.io">Tarva</a>
+        <a href="https://seroni.logres.io">Seroni</a>
+        <a href="https://docs.logres.io">Docs</a>
+        <a href="https://github.com/logres-io">GitHub</a>
+        <a href="mailto:andrew@belac.io">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      var root = document.documentElement;
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (next === 'dark') root.dataset.theme = 'dark';
+      else delete root.dataset.theme;
+      try { localStorage.setItem('logres-theme', next); } catch (e) {}
+    }
+  </script>
+</body>
+</html>
