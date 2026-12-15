@@ -9,7 +9,7 @@
 # "index" is /docs/ itself. Blank lines and lines starting with # are ignored.
 
 index                                /
-get-started/quick-start              /start/install-fcdev/
+get-started/quick-start              /start/install-logres/
 get-started/first-event              /start/first-event/
 
 concepts/events-and-subscriptions    /concepts/events/
@@ -36,7 +36,7 @@ operate/troubleshooting-dispatch     /operations/runbooks/stuck-dispatch-jobs/
 
 reference/api                        /reference/http-api/
 reference/wire-contract              /reference/wire-conventions/
-reference/fcdev                      /reference/fcdev-cli/
+reference/fcdev                      /reference/logres-cli/
 reference/fc-server                  /platform/fc-server/
 
 releases                             /reference/packages/
