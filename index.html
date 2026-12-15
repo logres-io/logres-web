@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Logres — The Platform Foundation for Multi-Tenant Business Applications</title>
-  <meta name="description" content="Logres is the open-source, self-hosted platform substrate for multi-tenant business services: domain-aware OAuth2/OIDC identity, reliable event routing and signed webhooks, dispatch pools, durable workflows, process managers, serverless functions, data ingestion, live SSE push, and companion frameworks Tarva and Seroni — all on PostgreSQL." />
+  <meta name="description" content="Logres is the open-source, self-hosted platform substrate for multi-tenant business services: domain-aware OAuth2/OIDC identity, reliable event routing and signed webhooks, dispatch pools, durable workflows, process managers, serverless functions, data ingestion, live SSE push, and companion frameworks Seroni and Tarva — all on PostgreSQL." />
   <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon-logres.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +31,7 @@
         <nav class="nav-links">
           <a href="#capabilities">Capabilities</a>
           <a href="#workflows">Workflows &amp; Processes</a>
-          <a href="#family">Tarva &amp; Seroni</a>
+          <a href="#family">Seroni &amp; Tarva</a>
           <a href="https://docs.logres.io">Docs</a>
           <a href="https://github.com/logres-io">GitHub</a>
         </nav>
@@ -63,7 +63,7 @@
 <span class="c-dim"># push, MCP &amp; embedded PostgreSQL 18 on :8080</span>
 <span class="c-acc">$</span> logres start
 
-<span class="c-dim"># Bootstrap a service on Tarva</span>
+<span class="c-dim"># Bootstrap a service on Seroni</span>
 <span class="c-acc">$</span> logres init --framework --code orders</pre>
         </div>
       </div>
@@ -142,20 +142,20 @@
         <h2 class="section-title">The Logres Family</h2>
         <p class="section-sub">Use Logres from any language via HTTP and SDKs, or build business services on our companion frameworks — both work standalone on PostgreSQL and plug cleanly into Logres whenever you grow.</p>
         <div class="grid-2">
-          <a class="card" href="https://tarva.logres.io">
-            <div class="brand-lockup" style="margin-bottom:14px;">
-              <img src="/assets/svg/tarva-mark.svg" alt="Tarva" width="24" height="24" />
-              <span class="card-kicker" style="margin:0; color:#B45309;">tarva.logres.io · Go · Java 25 · Rust</span>
-            </div>
-            <h3>Tarva — Thin &amp; Explicit Frameworks</h3>
-            <p>Zero-magic, stdlib-first peer frameworks with transactional outbox use cases, checked SQL, durable workflows, built-in standalone PostgreSQL outbox worker, and shared UI kits.</p>
-          </a>
           <a class="card" href="https://seroni.logres.io">
             <div class="brand-lockup" style="margin-bottom:14px;">
               <img src="/assets/svg/seroni-mark.svg" alt="Seroni" width="24" height="24" />
-              <span class="card-kicker" style="margin:0; color:#9F1239;">seroni.logres.io · Java 25 · TypeScript</span>
+              <span class="card-kicker" style="margin:0; color:#B45309;">seroni.logres.io · Go · Java 25 · Rust · TypeScript</span>
             </div>
-            <h3>Seroni — Batteries-Included Full-Stack</h3>
+            <h3>Seroni — Thin &amp; Explicit Frameworks</h3>
+            <p>Zero-magic, stdlib-first peer frameworks with transactional outbox use cases, checked SQL, durable workflows, built-in standalone PostgreSQL outbox worker, and shared UI kits.</p>
+          </a>
+          <a class="card" href="https://tarva.logres.io">
+            <div class="brand-lockup" style="margin-bottom:14px;">
+              <img src="/assets/svg/tarva-mark.svg" alt="Tarva" width="24" height="24" />
+              <span class="card-kicker" style="margin:0; color:#9F1239;">tarva.logres.io · Java 27 · TypeScript</span>
+            </div>
+            <h3>Tarva — Batteries-Included Full-Stack</h3>
             <p>Opinionated, Laravel-inspired full-stack framework bringing cohesive routing, ORM/data access, queues, auth, and rapid scaffolding to strongly typed JVM and TypeScript teams.</p>
           </a>
         </div>
@@ -167,8 +167,8 @@
     <div class="container footer-inner">
       <div>© 2026 Logres · Apache 2.0 · Maintained by Andrew Graaff (Belac)</div>
       <div class="footer-links">
-        <a href="https://tarva.logres.io">Tarva</a>
         <a href="https://seroni.logres.io">Seroni</a>
+        <a href="https://tarva.logres.io">Tarva</a>
         <a href="https://docs.logres.io">Docs</a>
         <a href="https://github.com/logres-io">GitHub</a>
         <a href="mailto:andrew@belac.io">Security</a>

@@ -1,7 +1,7 @@
-name: Deploy Tarva site
+name: Deploy Seroni site
 
-# Publishes the Tarva landing page and Go vanity import meta tags to GitHub Pages
-# at https://tarva.logres.io.
+# Publishes the Seroni landing page and Go vanity import meta tags to GitHub Pages
+# at https://seroni.logres.io.
 
 on:
   push:

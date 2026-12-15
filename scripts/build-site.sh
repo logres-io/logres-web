@@ -1,6 +1,6 @@
 #!/bin/sh
 # Assembles the published Logres (logres.io) site into _site/ (or $1) and
-# the Tarva (tarva.logres.io) site into _site-tarva/ (or $2):
+# the Seroni (seroni.logres.io) site into _site-seroni/ (or $2):
 #
 #   index.html, 404.html, assets/, tokens/, CNAME   the promotional site
 #   docs/**                                         redirect pages from redirects.txt
@@ -11,7 +11,7 @@ set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 out=${1:-"$root/_site"}
-tarva_out=${2:-"$root/_site-tarva"}
+seroni_out=${2:-"$root/_site-seroni"}
 docs_host=https://docs.logres.io
 
 fail() {
@@ -26,20 +26,19 @@ if grep -nE '(href|src)="docs/' index.html >/dev/null 2>&1; then
   fail "index.html links to the old local docs/ tree; link to $docs_host instead"
 fi
 grep -q "$docs_host" index.html || fail "index.html does not link to $docs_host"
-grep -q "$docs_host" tarva/index.html || fail "tarva/index.html does not link to $docs_host"
+grep -q "$docs_host" seroni/index.html || fail "seroni/index.html does not link to $docs_host"
 
-rm -rf "$out" "$tarva_out"
-mkdir -p "$out" "$tarva_out"
+rm -rf "$out" "$seroni_out"
+mkdir -p "$out" "$seroni_out"
 
 cp index.html 404.html CNAME workflows-ui.png "$out/"
 cp -R assets tokens "$out/"
 if [ -d logopack ]; then cp -R logopack "$out/logopack"; fi
 : > "$out/.nojekyll"
 
-cp tarva/index.html tarva/404.html tarva/CNAME tarva/workflows-ui.png "$tarva_out/"
-cp -R tarva/assets tarva/tokens "$tarva_out/"
-cp assets/site.css "$tarva_out/assets/site.css"
-: > "$tarva_out/.nojekyll"
+cp seroni/index.html seroni/404.html seroni/CNAME seroni/workflows-ui.png "$seroni_out/"
+cp -R seroni/assets seroni/tokens "$seroni_out/"
+: > "$seroni_out/.nojekyll"
 
 count=0
 while read -r old new rest; do
@@ -75,4 +74,4 @@ done < redirects.txt
 [ "$count" -gt 0 ] || fail "redirects.txt produced no redirect pages"
 [ -f "$out/docs/index.html" ] || fail "redirects.txt has no 'index' line for /docs/ itself"
 
-printf 'sites assembled: %s (%d redirects) and %s (tarva.logres.io)\n' "$out" "$count" "$tarva_out"
+printf 'sites assembled: %s (%d redirects) and %s (seroni.logres.io)\n' "$out" "$count" "$seroni_out"
