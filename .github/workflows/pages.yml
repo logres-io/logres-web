@@ -1,8 +1,8 @@
 name: Deploy site
 
-# Publishes the promotional site (index.html, logopack/) to GitHub Pages at https://flowcatalyst.tech,
+# Publishes the promotional site (index.html, assets/, tokens/, logopack/) to GitHub Pages at https://logres.io,
 # with a redirect page for every old /docs/ address (redirects.txt). The documentation itself is a
-# separate site, https://docs.flowcatalyst.tech, built from the flowcatalyst-docs repository.
+# separate site, https://docs.logres.io, built from the logres-io/docs repository.
 # One-time setup in the repository: Settings > Pages > Build and deployment > Source: GitHub Actions.
 
 on:

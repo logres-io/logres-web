@@ -1,11 +1,11 @@
-# Old documentation URLs -> their new home on https://docs.flowcatalyst.tech
+# Old documentation URLs -> their new home on https://docs.logres.io
 #
 # The documentation used to be built from docs/ in this repository and served under
-# https://flowcatalyst.tech/docs/. It now lives in its own repository and on its own host.
+# https://logres.io/docs/. It now lives in its own repository and on its own host.
 # scripts/build-site.sh turns each line into a small redirect page at the old address, so links
 # and bookmarks keep working.
 #
-# Format: <old path under /docs/, without .html>  <new path on docs.flowcatalyst.tech>
+# Format: <old path under /docs/, without .html>  <new path on docs.logres.io>
 # "index" is /docs/ itself. Blank lines and lines starting with # are ignored.
 
 index                                /
@@ -37,6 +37,6 @@ operate/troubleshooting-dispatch     /operations/runbooks/stuck-dispatch-jobs/
 reference/api                        /reference/http-api/
 reference/wire-contract              /reference/wire-conventions/
 reference/fcdev                      /reference/logres-cli/
-reference/fc-server                  /platform/fc-server/
+reference/fc-server                  /platform/logres-server/
 
 releases                             /reference/packages/
